@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest
+python3 -B - <<'PY'
+import os
+import sys
+
+for root, dirs, files in os.walk('.', followlinks=False):
+    git_dir = os.path.join(root, '.git')
+    if '.git' in dirs and not os.path.islink(git_dir):
+        dirs.remove('.git')
+    for name in dirs + files:
+        path = os.path.join(root, name)
+        if os.path.islink(path) or name == '__pycache__':
+            sys.exit('forbidden path: ' + path)
+        if os.path.isfile(path):
+            with open(path, 'rb') as source:
+                data = source.read()
+            if b'\0' in data:
+                sys.exit('NUL byte: ' + path)
+            try:
+                data.decode('utf-8')
+            except UnicodeDecodeError:
+                sys.exit('non-UTF-8 file: ' + path)
+PY
