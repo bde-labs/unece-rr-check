@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unece-rr-check"
+version = "0.1.0"
+description = "Check one saved UNECE line for its recommendation, value, code, and optional descriptor."
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["dns", "unece", "recommendation", "rrtype", "presentation", "checker"]
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/unece-rr-check"
+Issues = "https://github.com/bde-labs/unece-rr-check/issues"
+
+[project.scripts]
+unece-rr-check = "unece_rr_check.cli:main"
+
+[tool.setuptools]
+packages = ["unece_rr_check"]
